@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সিকিউর প্রোফাইল লগইন — SIFAT+ SOMAYA</title>
+    <style>
+        /* Reset & Base Styles */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        body {
+            font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: radial-gradient(circle at 20% 20%, #0f2a3a 0%, #07131e 45%, #040911 100%);
+            color: #f8fafc;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Subtle Geometric Grid Overlay */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(to right, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(34, 211, 238, 0.045) 1px, transparent 1px);
+            background-size: 40px 40px;
+            -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 30%, transparent 100%);
+            mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 30%, transparent 100%);
+        }
+
+        /* Subtle Animated Glowing Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.28;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatOrb 14s ease-in-out infinite alternate;
+        }
+
+        .orb-cyan {
+            width: 360px;
+            height: 360px;
+            background: #06b6d4;
+            top: -100px;
+            left: -80px;
+        }
+
+        .orb-emerald {
+            width: 380px;
+            height: 380px;
+            background: #10b981;
+            bottom: -110px;
+            right: -90px;
+            animation-delay: -5s;
+            animation-duration: 18s;
+        }
+
+        @keyframes floatOrb {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(35px, -30px) scale(1.08);
+            }
+        }
+
+        /* Main Frosted Glass Profile Card */
+        .profile-card {
+            position: relative;
+            z-index: 10;
+            opacity: 1;
+            visibility: visible;
+            width: 92%;
+            max-width: 390px;
+            padding: 38px 28px;
+            border-radius: 24px;
+            background: rgba(13, 25, 42, 0.85);
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(34, 211, 238, 0.28);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+            text-align: center;
+        }
+
+        /* Glowing Logo Container */
+        .logo-container {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle at 30% 25%, rgba(34, 211, 238, 0.14), rgba(4, 9, 17, 0.92));
+            border: 1.5px solid rgba(34, 211, 238, 0.4);
+            box-shadow:
+                0 0 28px rgba(6, 182, 212, 0.25),
+                0 0 12px rgba(16, 185, 129, 0.2);
+            animation: logoGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0%, 100% {
+                box-shadow:
+                    0 0 24px rgba(6, 182, 212, 0.22),
+                    0 0 10px rgba(16, 185, 129, 0.18);
+            }
+            50% {
+                box-shadow:
+                    0 0 38px rgba(34, 211, 238, 0.38),
+                    0 0 18px rgba(16, 185, 129, 0.3);
+            }
+        }
+
+        .hacker-svg {
+            width: 96px;
+            height: 96px;
+            display: block;
+        }
+
+        /* Typography */
+        .profile-name {
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 28px;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 14px rgba(34, 211, 238, 0.25);
+        }
+
+        .profile-subtitle {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        /* PIN Input Wrapper */
+        .pin-wrapper {
+            position: relative;
+            width: 100%;
+            margin-bottom: 16px;
+        }
+
+        .pin-input {
+            width: 100%;
+            padding: 14px 48px 14px 16px;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 10px;
+            text-align: center;
+            text-indent: 10px;
+            color: #ffffff;
+            background: rgba(4, 11, 22, 0.72);
+            border: 1.5px solid rgba(148, 163, 184, 0.35);
+            border-radius: 16px;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .pin-input::placeholder {
+            color: rgba(148, 163, 184, 0.65);
+            letter-spacing: 6px;
+            text-indent: 6px;
+            font-size: 20px;
+        }
+
+        .pin-input:focus {
+            border-color: #22d3ee;
+            background: rgba(4, 11, 22, 0.92);
+            box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.18);
+        }
+
+        .pin-input.input-success {
+            border-color: #10b981;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+            opacity: 0.85;
+        }
+
+        .pin-input.input-error {
+            border-color: #f87171;
+            box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.18);
+        }
+
+        /* Show / Hide Toggle Button */
+        .toggle-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: color 0.2s ease, background 0.2s ease;
+        }
+
+        .toggle-btn:hover {
+            color: #22d3ee;
+            background: rgba(34, 211, 238, 0.1);
+        }
+
+        /* Feedback Messages */
+        .message-box {
+            min-height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 6px;
+        }
+
+        .status-msg {
+            display: none;
+            color: #34d399;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .error-msg {
+            display: none;
+            color: #fb7185;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .status-msg.visible,
+        .error-msg.visible {
+            display: inline-block;
+        }
+
+        /* Fallback Redirect Button */
+        .fallback-wrap {
+            display: none;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(148, 163, 184, 0.18);
+        }
+
+        .fallback-wrap.visible {
+            display: block;
+        }
+
+        .fallback-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 13px 18px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            color: #03131d;
+            background: linear-gradient(135deg, #22d3ee 0%, #10b981 100%);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .fallback-btn:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .fallback-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Shake Animation on Invalid PIN */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            18% { transform: translateX(-10px); }
+            36% { transform: translateX(10px); }
+            54% { transform: translateX(-7px); }
+            72% { transform: translateX(7px); }
+            90% { transform: translateX(-3px); }
+        }
+
+        .shake {
+            animation: shake 0.42s ease-in-out;
+        }
+
+        /* Screen-reader only helper */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Grid & Glowing Orbs -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="orb orb-cyan" aria-hidden="true"></div>
+    <div class="orb orb-emerald" aria-hidden="true"></div>
+
+    <!-- Main Profile Card -->
+    <main class="profile-card" id="profileCard">
+
+        <!-- Inline SVG Hacker / Cyber Logo -->
+        <div class="logo-container">
+            <svg class="hacker-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SIFAT হ্যাকার লোগো">
+                <defs>
+                    <linearGradient id="cyberGrad" x1="12" y1="8" x2="88" y2="92" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#22d3ee" />
+                        <stop offset="100%" stop-color="#10b981" />
+                    </linearGradient>
+                    <linearGradient id="shieldFill" x1="50" y1="10" x2="50" y2="90" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="rgba(34, 211, 238, 0.14)" />
+                        <stop offset="100%" stop-color="rgba(16, 185, 129, 0.04)" />
+                    </linearGradient>
+                </defs>
+
+                <!-- Outer Hexagon Shield -->
+                <path
+                    d="M50 6L87 27V70L50 93L13 70V27L50 6Z"
+                    fill="url(#shieldFill)"
+                    stroke="url(#cyberGrad)"
+                    stroke-width="2.8"
+                    stroke-linejoin="round"
+                />
+
+                <!-- Hooded Anonymous Hacker Silhouette -->
+                <path
+                    d="M50 23C38.5 23 30 32.2 29 45.5C28.5 52 30.8 56.8 34 60L37 54C39 46.5 43.8 42.5 50 42.5C56.2 42.5 61 46.5 63 54L66 60C69.2 56.8 71.5 52 71 45.5C70 32.2 61.5 23 50 23Z"
+                    fill="#0f172a"
+                    stroke="url(#cyberGrad)"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                />
+
+                <!-- Shadowed Face Inside Hood -->
+                <path
+                    d="M50 31C42.5 31 37 37.8 37 47C37 53 39.8 58 43.8 61L50 64.8L56.2 61C60.2 58 63 53 63 47C63 37.8 57.5 31 50 31Z"
+                    fill="#0f172a"
+                    stroke="url(#cyberGrad)"
+                    stroke-width="1.4"
+                    stroke-opacity="0.75"
+                />
+
+                <!-- Two Glowing Angled Eyes -->
+                <path d="M41.5 46.5L47.5 48.5L46.2 50.8L41 49Z" fill="#34d399" />
+                <path d="M58.5 46.5L52.5 48.5L53.8 50.8L59 49Z" fill="#22d3ee" />
+
+                <!-- Shoulders / Cloak -->
+                <path
+                    d="M27 72.5C29.2 64.2 35.8 59.8 43.5 59L50 67.5L56.5 59C64.2 59.8 70.8 64.2 73 72.5"
+                    fill="#0f172a"
+                    stroke="url(#cyberGrad)"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </svg>
+        </div>
+
+        <!-- Heading & Subtitle -->
+        <h1 class="profile-name">SIFAT+ SOMAYA</h1>
+        <p class="profile-subtitle">ওয়েবসাইটটিতে প্রবেশ করতে সঠিক পিন দিন</p>
+
+        <!-- PIN Input & Show/Hide Toggle -->
+        <div class="pin-wrapper">
+            <label for="pinInput" class="sr-only">৪ ডিজিটের পিন দিন</label>
+            <input
+                type="password"
+                id="pinInput"
+                class="pin-input"
+                placeholder="• • • •"
+                maxlength="4"
+                inputmode="numeric"
+                autocomplete="off"
+                autofocus
+            >
+            <button
+                type="button"
+                id="toggleVisibility"
+                class="toggle-btn"
+                aria-label="পিন দেখুন বা লুকান"
+                title="পিন দেখুন বা লুকান"
+            >
+                <!-- Eye Icon (Show) -->
+                <svg id="eyeOpenIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <!-- Eye Off Icon (Hide) -->
+                <svg id="eyeClosedIcon" style="display: none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94"></path>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"></path>
+                    <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Status & Error Messages -->
+        <div class="message-box">
+            <p id="statusMsg" class="status-msg">পিন সঠিক! প্রবেশ করা হচ্ছে...</p>
+            <p id="errorMsg" class="error-msg">ভুল পিন! আবার চেষ্টা করুন।</p>
+        </div>
+
+        <!-- Fallback Clickable Link (Shown on correct PIN) -->
+        <div id="fallbackWrap" class="fallback-wrap">
+            <a href="https://sifat.odoo.com" target="_top" class="fallback-btn">
+                এখানে ক্লিক করে প্রবেশ করুন
+            </a>
+        </div>
+
+    </main>
+
+    <script>
+        (function () {
+            "use strict";
+
+            var CORRECT_PIN = "8544";
+            var TARGET_URL = "https://sifat.odoo.com";
+
+            var profileCard = document.getElementById("profileCard");
+            var pinInput = document.getElementById("pinInput");
+            var toggleBtn = document.getElementById("toggleVisibility");
+            var eyeOpenIcon = document.getElementById("eyeOpenIcon");
+            var eyeClosedIcon = document.getElementById("eyeClosedIcon");
+            var statusMsg = document.getElementById("statusMsg");
+            var errorMsg = document.getElementById("errorMsg");
+            var fallbackWrap = document.getElementById("fallbackWrap");
+
+            // Toggle PIN visibility (password <-> text)
+            toggleBtn.addEventListener("click", function () {
+                var isPassword = pinInput.type === "password";
+                pinInput.type = isPassword ? "text" : "password";
+                eyeOpenIcon.style.display = isPassword ? "none" : "block";
+                eyeClosedIcon.style.display = isPassword ? "block" : "none";
+                pinInput.focus();
+            });
+
+            // Verify entered PIN
+            function verifyPin(pin) {
+                if (pin === CORRECT_PIN) {
+                    errorMsg.classList.remove("visible");
+                    statusMsg.classList.add("visible");
+                    fallbackWrap.classList.add("visible");
+
+                    pinInput.disabled = true;
+                    toggleBtn.disabled = true;
+                    pinInput.classList.remove("input-error");
+                    pinInput.classList.add("input-success");
+
+                    setTimeout(function () {
+                        try {
+                            window.location.href = TARGET_URL;
+                        } catch (err) {
+                            // Sandbox fallback: user can click the visible button
+                        }
+                    }, 600);
+                } else {
+                    statusMsg.classList.remove("visible");
+                    fallbackWrap.classList.remove("visible");
+                    errorMsg.classList.add("visible");
+
+                    pinInput.classList.add("input-error");
+                    profileCard.classList.remove("shake");
+                    void profileCard.offsetWidth; // Force reflow to restart animation
+                    profileCard.classList.add("shake");
+
+                    pinInput.value = "";
+                    pinInput.focus();
+
+                    setTimeout(function () {
+                        profileCard.classList.remove("shake");
+                        pinInput.classList.remove("input-error");
+                    }, 420);
+                }
+            }
+
+            // Allow only digits and auto-submit when 4 digits are entered
+            pinInput.addEventListener("input", function () {
+                pinInput.value = pinInput.value.replace(/\D/g, "").slice(0, 4);
+                errorMsg.classList.remove("visible");
+
+                if (pinInput.value.length === 4) {
+                    verifyPin(pinInput.value);
+                }
+            });
+
+            // Also verify when Enter key is pressed
+            pinInput.addEventListener("keydown", function (event) {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    verifyPin(pinInput.value);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
